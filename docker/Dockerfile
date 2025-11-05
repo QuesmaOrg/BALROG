@@ -1,9 +1,10 @@
 FROM nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
 
 RUN apt-get update && apt-get install -y \
+    python3.10 \
+    python3.10-dev \
+    python3.10-venv \
     python3-pip \
-    python3-dev \
-    python3-venv \
     unzip \
     vim \
     tmux \
@@ -14,25 +15,25 @@ RUN apt-get update && apt-get install -y \
     curl \
     wget
 
-ARG PYTHON_VERSION=3.10
 ENV DEBIAN_FRONTEND=noninteractive
 
-WORKDIR /opt/conda_setup
+# Install uv
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.cargo/bin:$PATH"
 
-RUN curl -o miniconda.sh https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh && \
-    chmod +x miniconda.sh && \
-    ./miniconda.sh -b -p /opt/conda && \
-    /opt/conda/bin/conda install -y python=$PYTHON_VERSION && \
-    /opt/conda/bin/conda clean -ya
-ENV PATH=/opt/conda/bin:$PATH
+# Set python3.10 as default
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.10 1 && \
+    update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 1
 
-RUN python -m pip install --upgrade pip ipython ipdb
+# Install ipython and ipdb globally with uv
+RUN uv pip install --system ipython ipdb
 
 COPY . /opt/balrog/
 
 WORKDIR /opt/balrog
 
-RUN pip install '.'
+# Install the package with uv
+RUN uv pip install --system .
 RUN balrog-post-install
 
 CMD ["/bin/bash"]

@@ -1,5 +1,79 @@
 [build-system]
-requires = ["setuptools>=58.0.0", "wheel"]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "balrog"
+version = "0.1.0"
+description = "Benchmark for Agentic LLM and VLM Reasoning On Games"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Davide Paglieri"}
+]
+keywords = ["reinforcement learning", "ai", "nlp", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "openai",
+    "anthropic",
+    "google-generativeai",
+    "hydra-core",
+    "opencv-python-headless",
+    "wandb",
+    "pytest",
+    "scipy",
+    "crafter",
+    "gym==0.23",
+    "requests",
+    "balrog-nle",
+    "minihack @ git+https://github.com/balrog-ai/minihack.git",
+    "textworld @ git+https://github.com/balrog-ai/TextWorld.git",
+    "tatsu==5.8.3",
+    "minigrid @ git+https://github.com/BartekCupial/Minigrid.git",
+    "baba @ git+https://github.com/nacloos/baba-is-ai.git",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "isort>=5.12",
+    "pytest<8.0",
+    "flake8",
+    "pre-commit",
+    "twine",
+]
+
+[project.scripts]
+balrog-post-install = "balrog.scripts.post_install:main"
+
+[project.urls]
+Homepage = "https://github.com/DavidePaglieri/BALROG/"
+Website = "https://www.balrogai.com/"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["balrog*"]
+
+[tool.setuptools.package-data]
+balrog = [
+    "config/config.yaml",
+    "environments/nle/achievements.json",
+    "environments/nle/Hack-Regular.ttf",
+    "environments/nle/tiles.pkl",
+    "environments/nle/Tiles16x16.png",
+]
 
 [tool.black]
 line-length = 120

@@ -43,10 +43,11 @@ If you would like to work on any of the open Issues:
 
 	**do not** work on the `main` branch.
 
-4. Set up a development environment by running the following command in a virtual (or conda) environment:
+4. Set up a development environment using uv:
 
 	```bash
-	pip install -e '.[dev]'
+	uv sync --extra dev
+	source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 	```
 
 5. Develop the features on your branch.
