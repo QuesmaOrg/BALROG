@@ -19,15 +19,13 @@ BALROG is a novel benchmark evaluating agentic LLM and VLM capabilities on long-
 
 ## Installation
 
-We advise using conda for the installation
+We advise using [uv](https://docs.astral.sh/uv/) for the installation. First, [install uv](https://docs.astral.sh/uv/getting-started/installation/) if you haven't already.
 
 ```bash
-conda create -n balrog python=3.10 -y
-conda activate balrog
-
 git clone https://github.com/balrog-ai/BALROG.git
 cd BALROG
-pip install -e .
+uv sync
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 balrog-post-install
 ```
 

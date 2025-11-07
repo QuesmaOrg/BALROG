@@ -1,15 +1,16 @@
 # Installation
 
-We advise using conda for the installation
-```
-conda create -n balrog python=3.10 -y
-conda activate balrog
+We advise using [uv](https://docs.astral.sh/uv/) for the installation. First, [install uv](https://docs.astral.sh/uv/getting-started/installation/) if you haven't already.
 
+```bash
 git clone https://github.com/balrog-ai/BALROG.git
 cd BALROG
-pip install -e .
+uv sync
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 balrog-post-install
 ```
+
+**Note:** On Mac, make sure you have `wget` installed for the `balrog-post-install` script.
 
 
 Test your installation by running:

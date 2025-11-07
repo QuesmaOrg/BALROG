@@ -25,7 +25,7 @@ And on macOS, with
 
     brew install libffi curl git
 
-> **Note:** We advise our users to use virtual environments to avoid Python packages from different projects to interfere with each other. Popular choices are [Conda Environments](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) and [Virtualenv](https://virtualenv.pypa.io/en/stable/)
+> **Note:** We advise our users to use virtual environments to avoid Python packages from different projects to interfere with each other. Popular choices are [uv](https://docs.astral.sh/uv/), [Virtualenv](https://virtualenv.pypa.io/en/stable/), and [Conda Environments](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
 
 ### Installing TextWorld
 
